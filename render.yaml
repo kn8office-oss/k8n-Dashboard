@@ -3,8 +3,8 @@ services:
     name: officeflow-k8native
     runtime: node
     plan: free
-    buildCommand: npm ci --include=dev --legacy-peer-deps && npx prisma generate && NODE_OPTIONS="--max-old-space-size=450" npm run build
-    startCommand: NODE_ENV=production npm start
+    buildCommand: npm ci --include=dev --legacy-peer-deps && npx prisma generate && npm run build
+    startCommand: NODE_ENV=production NODE_OPTIONS="--max-old-space-size=400" npm start
     envVars:
       - key: FORCE_HTTPS_COOKIE
         value: "true"
